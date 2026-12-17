@@ -1,0 +1,27 @@
+# Build outputs
+build/
+dist/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.ipa
+*.ipa.part*
+# Local/runtime assets (prepared separately; large and/or third-party binaries)
+AShellRuntime/
+AShellRuntime_orig_backup/
+a-Shell*.ipa
+# Signing material and credentials — never commit
+certs/
+*.mobileprovision
+*.p12
+*.pfx
+*.key
+*.keychain
+*.keychain-db
+localCertificate*
+# Python / macOS / editor noise
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+.vscode/

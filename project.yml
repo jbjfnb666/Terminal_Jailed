@@ -1,0 +1,56 @@
+name: Terminal_Jailed
+options:
+  bundleIdPrefix: com.jbjf
+  deploymentTarget:
+    iOS: "27.0"
+  xcodeVersion: "27.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+configs:
+  Release: release
+settings:
+  base:
+    DEVELOPMENT_TEAM: NL6UD7G49R
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "27.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    SWIFT_STRICT_CONCURRENCY: minimal
+    SWIFT_OBJC_BRIDGING_HEADER: Terminal_Jailed/Terminal_Jailed-Bridging-Header.h
+    OTHER_LDFLAGS: "$(inherited) -L$(SRCROOT)/vendor/libssh -weak-lssh -lsandbox"
+    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGNING_REQUIRED: NO
+    CODE_SIGN_IDENTITY: ""
+    ARCHS: arm64
+    EXCLUDED_ARCHS[sdk=iphoneos*]: x86_64
+    HEADER_SEARCH_PATHS: "$(inherited) $(SRCROOT)/vendor/libssh/include"
+    SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) TERMINAL_JAILED_DEVELOPER"
+    GCC_PREPROCESSOR_DEFINITIONS: "$(inherited) TERMINAL_JAILED_DEVELOPER=1"
+targets:
+  Terminal_Jailed:
+    type: application
+    platform: iOS
+    sources:
+      - path: Terminal_Jailed
+        excludes:
+          - Info.plist
+          - Resources/bari_py
+      - path: Terminal_Jailed/Resources/bari_py
+        type: folder
+    dependencies:
+      - sdk: FileProvider.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jbjf.terminal_jailed
+        PRODUCT_NAME: Terminal_Jailed
+        INFOPLIST_FILE: Terminal_Jailed/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        GENERATE_INFOPLIST_FILE: NO
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: "1.0"
+        SWIFT_EMIT_LOC_STRINGS: NO
+        ENABLE_PREVIEWS: NO
