@@ -13,11 +13,9 @@ NewTerm 风格的 iOS 越狱终端 App（完整版 Bundle ID：`com.jbjf.termina
 - **多窗口终端**：顶部标签栏支持多个独立终端会话同时运行、切换、关闭和新建；每个窗口保存各自的 cwd、历史与输出。
 - **全屏交互终端**：内联提示符/光标、直接输入、方向键历史、Tab/Esc、硬件键盘、流式输出、滚动历史不吸底、键盘收起、粘贴选项、键盘弹出时输入行不被遮挡、⌃C 中断与强制终止当前进程。
 - **内置微型 root 环境**：默认进入 `~/Documents/root`，`usr/bin` 汇集全部可执行命令链接，`bin`/`sbin`/`usr/sbin` 指向 `usr/bin`，并链接 `usr/lib`、`usr/include`、`usr/share`、`Library`、`AppBundle`；`root` 下建立 `Applications`、`AppGroups`、`ContainersShared`、`Media`、`MobileLibrary`、`SystemData`、`SystemGroups` 七个漏洞可访问目录快捷链接。每次新开终端会显示提示并自动 `ls`。
-- **原生系统命令**：`uname`、`sw_vers`、`hostname`、`whoami`、`id` 使用系统原生实现；`help` 显示常用命令，`helpall` 输出全部可用命令。
 - **漏洞支持**：集成 `Hotd0g`（XPC 沙盒逃逸）与 `worse_query`（App Group 扩展），提供四档权限（App 只读/读写、逃逸只读/完整），默认“沙盒逃逸完整”，含状态检测、根目录列表和操作日志。
 - **SSH / SFTP 服务器**：内置 libssh 进程内服务端，默认端口 2222，用户 `mobile` / `root` / `terminal_jailed`，默认密码 `alpine`；支持启动/停止/重启、修改端口和密码、复制连接地址；SFTP 根目录为 Documents。App 启动后自动开启。
 - **文件管理器与 9 个内置查看器**：默认打开 `root`；单击按文件类型自动打开，长按“打开方式”菜单可选：文本编辑器、Quick Look、媒体播放器、十六进制编辑器、Plist 属性表编辑器、图片浏览器、SQLite3 编辑器、Web Viewer、ZIP 浏览器。
-- **中英双语**：界面与终端帮助文案随系统语言自动切换简体中文/英文（`zh-Hans`/`zh-Hant`/`en` lproj + 动态文案表）。
 - **命令目录与 env**：`env` / `env --dirs` / `printenv`、`timeout` 无上限秒数、默认终端无超时、`which` 命令路径查询、数据工作区 `AppBundle/{bin,Library/bin,...}` 快捷链接。
 
 ## 版本
