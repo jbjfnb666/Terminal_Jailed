@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-NewTerm 风格的 iOS 越狱终端 App（完整版 Bundle ID：`com.jbjf.terminal_jailed`，轻量版 Bundle ID：`com.jbjf.terminal_jailed_light`）。
+NewTerm 风格的 iOS 18.0 及以上越狱终端 App（完整版 Bundle ID：`com.jbjf.terminal_jailed`，轻量版 Bundle ID：`com.jbjf.terminal_jailed_light`）。
 
 ![SSH 界面](docs/ssh.png)
 
@@ -23,9 +23,10 @@ NewTerm 风格的 iOS 越狱终端 App（完整版 Bundle ID：`com.jbjf.termina
 | | 完整版（Full） | 轻量版（Light） |
 |---|---|---|
 | Bundle ID | `com.jbjf.terminal_jailed` | `com.jbjf.terminal_jailed_light` |
+| 最低系统 | iOS 18.0+ | iOS 18.0+ |
 | 可与另一版共存 | 是 | 是 |
 | 主要差异 | 保留全部功能与 TeX Live 2025/2026 | 移除 TeX Live 全部数据与引擎、Python A 解释器槽、Node Web 编辑器资源、不可用的 `pandoc`/`dot` |
-| IPA 体积 | **3.50 GB**（3,497,211,493 字节；Release 拆分为 2 个 `<2 GiB` 分卷） | **1.15 GB**（单文件） |
+| IPA 体积 | **3.50 GB**（3,497,212,953 字节；Release 拆分为 2 个 `<2 GiB` 分卷） | **1.15 GB**（单文件） |
 | Python 解释器槽 | 2（`Python` + `pythonA`） | 1（`AShellBridge` 自动检测退回单槽） |
 
 轻量版移除清单（共释放约 4.57 GB 原始体积）：
@@ -61,7 +62,7 @@ Terminal_Jailed/
 
 ## 构建与签名
 
-环境要求：macOS + Xcode 27（iPhoneOS 27.0 SDK）、`xcodegen`、Python 3、`zip`/`codesign`。
+环境要求：iOS 18.0 及以上设备（App 最低部署版本为 iOS 18.0）；macOS + Xcode 27（iPhoneOS 27.0 SDK）、`xcodegen`、Python 3、`zip`/`codesign`。
 
 仓库不包含体积巨大的第三方运行时资源 `AShellRuntime/`（a-Shell 2.4.0 `Frameworks/` + `root/`、TeX Live、JB 转换命令、端侧工具链运行时等）。构建前请按 `scripts/assemble_sign.sh` 约定准备到 `$ASHELL_RUNTIME`（默认 `/Volumes/COW/model/AShellRuntime`），同时准备签名用钥匙串/描述文件/entitlements。脚本支持以下环境变量覆盖默认值：
 
@@ -110,12 +111,12 @@ xcrun devicectl device process launch --device <UDID> --terminate-existing com.j
 ## 发布（v1.0.0）
 
 Release 资产（https://github.com/jbjfnb666/Terminal_Jailed/releases/tag/v1.0.0）：
-- `Terminal_Jailed-light.ipa` — 轻量版单文件 IPA，1,154,155,304 字节（约 1.1 GB）；SHA-256 `95d1f6e1bc83d2ba64c665ecad0b2f9824ea6e05ce822b46dd0bfe298c5d2a15`。
-- `Terminal_Jailed-full.ipa.part1` — 完整版 IPA 分卷 1，1,900,000,000 字节；SHA-256 `d555a3cf28e1c00f8eec6309567b3d420a5ffcbad1c0978a3f610114501edfbd`。
-- `Terminal_Jailed-full.ipa.part2` — 完整版 IPA 分卷 2，1,597,211,493 字节；SHA-256 `a59274310ba40725d5edc7b30b76e66dd4dda19b9ad241f0a28131c8b23e6570`。
+- `Terminal_Jailed-light.ipa` — 轻量版单文件 IPA，1,154,152,838 字节（约 1.1 GB）；SHA-256 `dc6920c046415319a159ca1a28e689676b45a4719aec3b5b43d4cf2d629daa3a`。
+- `Terminal_Jailed-full.ipa.part1` — 完整版 IPA 分卷 1，1,900,000,000 字节；SHA-256 `b28984846315eaee0347f7284d595488d51811c42fc36efe70a10a2857753d55`。
+- `Terminal_Jailed-full.ipa.part2` — 完整版 IPA 分卷 2，1,597,212,953 字节；SHA-256 `60fede5dae4899da3859c811127b79b3321dd88ecf7c7ee121380ad0587df569`。
 - `merge-full-ipa.sh` / `merge-full-ipa.bat` — 分卷合并脚本（macOS/Linux 与 Windows）；下载分卷后运行脚本合并为 `Terminal_Jailed-full.ipa`，自动校验两个分卷的 SHA-256。
 
-完整版 IPA 原始大小 3,497,211,493 字节（约 3.50 GB），因 GitHub Release 单资产上限 2 GiB 拆分为两份；仓库根目录的 `merge-full-ipa.sh` / `merge-full-ipa.bat` 与 Release 资产一致。
+完整版 IPA 原始大小 3,497,212,953 字节（约 3.50 GB），因 GitHub Release 单资产上限 2 GiB 拆分为两份；仓库根目录的 `merge-full-ipa.sh` / `merge-full-ipa.bat` 与 Release 资产一致。
 
 > IPA 为 ad-hoc 开发者签名版本，描述文件仅包含构建时注册的设备 UDID；其他设备请使用 TrollStore / AltStore / 自备证书重签后安装。轻量版与完整版 Bundle ID 不同，可在同一设备共存。
 

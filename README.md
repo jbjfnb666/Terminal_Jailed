@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-A NewTerm-style jailbreak terminal app for iOS (Full Bundle ID: `com.jbjf.terminal_jailed`, Light Bundle ID: `com.jbjf.terminal_jailed_light`).
+A NewTerm-style jailbreak terminal app for iOS 18.0 and later (Full Bundle ID: `com.jbjf.terminal_jailed`, Light Bundle ID: `com.jbjf.terminal_jailed_light`).
 
 ![SSH interface](docs/ssh.png)
 
@@ -22,9 +22,10 @@ A NewTerm-style jailbreak terminal app for iOS (Full Bundle ID: `com.jbjf.termin
 
 | | Full (`com.jbjf.terminal_jailed`) | Light (`com.jbjf.terminal_jailed_light`) |
 |---|---|---|
+| Minimum iOS | iOS 18.0+ | iOS 18.0+ |
 | Coexists with the other build | Yes | Yes |
 | Key differences | Keeps every feature plus TeX Live 2025/2026 | Removes all TeX Live data and engines, the Python A interpreter slot, Node web-editor assets, and non-working `pandoc`/`dot` |
-| IPA size | **3.50 GB** (3,497,211,493 bytes; split into two `<2 GiB` release parts) | **1.15 GB** (single file) |
+| IPA size | **3.50 GB** (3,497,212,953 bytes; split into two `<2 GiB` release parts) | **1.15 GB** (single file) |
 | Python interpreter slots | 2 (`Python` + `pythonA`) | 1 (`AShellBridge` detects this and falls back automatically) |
 
 What the Light edition removes (about 4.57 GB of raw app contents):
@@ -60,7 +61,7 @@ Terminal_Jailed/
 
 ## Build & signing
 
-Requirements: macOS + Xcode 27 (iPhoneOS 27.0 SDK), `xcodegen`, Python 3, `zip`/`codesign`.
+Requirements: iOS 18.0+ device (the app's minimum deployment target is iOS 18.0); macOS + Xcode 27 (iPhoneOS 27.0 SDK), `xcodegen`, Python 3, `zip`/`codesign`.
 
 The repository does not include the large third-party runtime directory `AShellRuntime/` (a-Shell 2.4.0 `Frameworks/` + `root/`, TeX Live, the converted JB commands, on-device toolchain runtime, etc.). Before building, prepare it at `$ASHELL_RUNTIME` (default `/Volumes/COW/model/AShellRuntime`) as expected by `scripts/assemble_sign.sh`, along with signing keychain, provisioning profile and entitlements. The scripts accept these environment overrides:
 
@@ -109,12 +110,12 @@ xcrun devicectl device process launch --device <UDID> --terminate-existing com.j
 ## Release (v1.0.0)
 
 Release assets (https://github.com/jbjfnb666/Terminal_Jailed/releases/tag/v1.0.0):
-- `Terminal_Jailed-light.ipa` — single-file Light IPA, 1,154,155,304 bytes (~1.1 GB); SHA-256 `95d1f6e1bc83d2ba64c665ecad0b2f9824ea6e05ce822b46dd0bfe298c5d2a15`.
-- `Terminal_Jailed-full.ipa.part1` — Full IPA part 1, 1,900,000,000 bytes; SHA-256 `d555a3cf28e1c00f8eec6309567b3d420a5ffcbad1c0978a3f610114501edfbd`.
-- `Terminal_Jailed-full.ipa.part2` — Full IPA part 2, 1,597,211,493 bytes; SHA-256 `a59274310ba40725d5edc7b30b76e66dd4dda19b9ad241f0a28131c8b23e6570`.
+- `Terminal_Jailed-light.ipa` — single-file Light IPA, 1,154,152,838 bytes (~1.1 GB); SHA-256 `dc6920c046415319a159ca1a28e689676b45a4719aec3b5b43d4cf2d629daa3a`.
+- `Terminal_Jailed-full.ipa.part1` — Full IPA part 1, 1,900,000,000 bytes; SHA-256 `b28984846315eaee0347f7284d595488d51811c42fc36efe70a10a2857753d55`.
+- `Terminal_Jailed-full.ipa.part2` — Full IPA part 2, 1,597,212,953 bytes; SHA-256 `60fede5dae4899da3859c811127b79b3321dd88ecf7c7ee121380ad0587df569`.
 - `merge-full-ipa.sh` / `merge-full-ipa.bat` — merge scripts for macOS/Linux and Windows. After downloading both parts, run the script to verify both SHA-256 checksums and merge them into `Terminal_Jailed-full.ipa`.
 
-The Full IPA is 3,497,211,493 bytes (~3.50 GB) and is split into two parts because GitHub Release assets are limited to 2 GiB each. The `merge-full-ipa.sh` / `merge-full-ipa.bat` files at the repository root are identical to the release assets.
+The Full IPA is 3,497,212,953 bytes (~3.50 GB) and is split into two parts because GitHub Release assets are limited to 2 GiB each. The `merge-full-ipa.sh` / `merge-full-ipa.bat` files at the repository root are identical to the release assets.
 
 > The IPAs are ad-hoc signed with a development profile restricted to the build device UDID; install on other devices by re-signing with TrollStore / AltStore / your own certificate. The Light and Full editions use different Bundle IDs and can be installed side by side.
 

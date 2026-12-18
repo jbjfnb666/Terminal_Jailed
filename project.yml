@@ -2,7 +2,7 @@ name: Terminal_Jailed
 options:
   bundleIdPrefix: com.jbjf
   deploymentTarget:
-    iOS: "27.0"
+    iOS: "18.0"
   xcodeVersion: "27.0"
   createIntermediateGroups: true
   groupSortPosition: top
@@ -12,7 +12,7 @@ settings:
   base:
     DEVELOPMENT_TEAM: NL6UD7G49R
     SWIFT_VERSION: "5.0"
-    IPHONEOS_DEPLOYMENT_TARGET: "27.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
     TARGETED_DEVICE_FAMILY: "1"
     ENABLE_USER_SCRIPT_SANDBOXING: NO
     SWIFT_STRICT_CONCURRENCY: minimal

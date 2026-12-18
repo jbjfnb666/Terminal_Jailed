@@ -20,8 +20,8 @@ PART1="Terminal_Jailed-full.ipa.part1"
 PART2="Terminal_Jailed-full.ipa.part2"
 OUT=${2:-Terminal_Jailed-full.ipa}
 
-EXPECT1="d555a3cf28e1c00f8eec6309567b3d420a5ffcbad1c0978a3f610114501edfbd"
-EXPECT2="a59274310ba40725d5edc7b30b76e66dd4dda19b9ad241f0a28131c8b23e6570"
+EXPECT1="b28984846315eaee0347f7284d595488d51811c42fc36efe70a10a2857753d55"
+EXPECT2="60fede5dae4899da3859c811127b79b3321dd88ecf7c7ee121380ad0587df569"
 
 cd -- "$DIR"
 
