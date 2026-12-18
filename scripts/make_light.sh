@@ -4,7 +4,14 @@
 setopt null_glob
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-RT="${ASHELL_RUNTIME:-/Volumes/COW/model/AShellRuntime}"
+RT="${ASHELL_RUNTIME:-}"
+if [[ -z "$RT" ]]; then
+  if [[ -d "$ROOT/AShellRuntime/Frameworks" && -d "$ROOT/AShellRuntime/root" ]]; then
+    RT="$ROOT/AShellRuntime"
+  else
+    RT="/Volumes/COW/model/AShellRuntime"
+  fi
+fi
 XAPP="$ROOT/build/Build/Products/Release-iphoneos/Terminal_Jailed.app"
 FULL="$ROOT/build/Assembled/Terminal_Jailed.app"
 LIGHT="$ROOT/build/Assembled_light/Terminal_Jailed.app"

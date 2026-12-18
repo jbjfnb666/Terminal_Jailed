@@ -54,7 +54,9 @@ Terminal_Jailed/
     assemble_sign.sh          组装完整版、签名嵌套二进制与主程序
     make_light.sh             生成轻量版并打包 IPA
     prune_light.py            轻量版裁剪逻辑
+    fetch_runtime.sh          校验并解压仓库内置运行时资产（runtime/AShellRuntime.tar.gz.part*）
     pack_ipa.py               通用 .app → IPA 打包（保留符号链接/权限）
+  runtime/                    仓库内置 AShellRuntime 分卷压缩包（每卷 <100 MiB）+ SHA256SUMS
   docs/ssh.png                SSH 界面截图
   vendor/                     libssh 头文件/动态库与 openssl.framework
   project.yml / Terminal_Jailed.xcodeproj
@@ -64,11 +66,18 @@ Terminal_Jailed/
 
 环境要求：iOS 18.0 及以上设备（App 最低部署版本为 iOS 18.0）；macOS + Xcode 27（iPhoneOS 27.0 SDK）、`xcodegen`、Python 3、`zip`/`codesign`。
 
-仓库不包含体积巨大的第三方运行时资源 `AShellRuntime/`（a-Shell 2.4.0 `Frameworks/` + `root/`、TeX Live、JB 转换命令、端侧工具链运行时等）。构建前请按 `scripts/assemble_sign.sh` 约定准备到 `$ASHELL_RUNTIME`（默认 `/Volumes/COW/model/AShellRuntime`），同时准备签名用钥匙串/描述文件/entitlements。脚本支持以下环境变量覆盖默认值：
+完整运行时目录 `AShellRuntime/`（a-Shell 2.4.0 `Frameworks/` + `root/`、含 TeX Live 2025/2026 的 PkgSeed 软件包、转换后的 `/var/jb` 命令集、Swift 运行时、内嵌 iPhoneOS SDK 等）以分卷压缩包形式直接提交在本仓库 `runtime/` 目录（`AShellRuntime.tar.gz.part01`、`part02`……每个 `< 100 MiB`，附 `runtime/SHA256SUMS`）。在仓库根目录执行以下命令即可校验并解压：
+
+```bash
+./scripts/fetch_runtime.sh          # 校验全部分卷 SHA-256 并解压到 ./AShellRuntime
+# 或指定分卷目录：./scripts/fetch_runtime.sh --archive-dir /path/to/runtime
+```
+
+`AShellRuntime/` 已被 git 忽略。构建脚本优先使用 `$ASHELL_RUNTIME`，未设置时若存在 `./AShellRuntime` 则使用它，否则回退到 `/Volumes/COW/model/AShellRuntime`。签名钥匙串、描述文件与 entitlements 不在仓库内，请自行准备或通过以下环境变量覆盖默认值：
 
 | 变量 | 说明 |
 |---|---|
-| `ASHELL_RUNTIME` | 运行时目录（`Frameworks/` 与 `root/`） |
+| `ASHELL_RUNTIME` | 运行时目录（`Frameworks/` 与 `root/`）；未设置时自动使用 `./AShellRuntime` |
 | `SIGN_KEYCHAIN` | 含签名证书的 keychain-db（默认 `/tmp/fast_sign.keychain-db`；缺失时自动从 `../certs/sign_work.keychain-db` 恢复） |
 | `SIGN_IDENTITY` | 签名证书 SHA-1/名称 |
 | `PROVISIONING_PROFILE` | `.mobileprovision` 描述文件 |
@@ -77,6 +86,9 @@ Terminal_Jailed/
 | `SKIP_IPA=1` | 仅生成轻量版 App，不打包 IPA |
 
 ```bash
+# 0. 下载并解压运行时资产到 ./AShellRuntime（仅首次；分卷自动校验 SHA-256）
+./scripts/fetch_runtime.sh
+
 # 1. 生成工程并编译（或直接使用仓库内的 Terminal_Jailed.xcodeproj）
 xcodegen generate
 xcodebuild -project Terminal_Jailed.xcodeproj -scheme Terminal_Jailed \
@@ -124,7 +136,7 @@ Release 资产（https://github.com/jbjfnb666/Terminal_Jailed/releases/tag/v1.0.
 
 - 非越狱沙盒禁止 `fork`/`ptrace`/`exec` 外部 Mach-O：依赖这些机制的命令（daemon 类越狱命令、附加其他进程的 lldb/debugserver 等）会输出明确错误。
 - 交互式全屏程序在内置行式终端/SSH 中受限；`pandoc`、`dot` 的 WASM 使用了当前 a-Shell 2.4.0 WASM 运行时不支持的异常处理操作码（轻量版已移除）。
-- 仓库不包含 `AShellRuntime` 与签名凭据；完整版 IPA 内嵌的第三方运行时组件受各自许可约束，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- 仓库不包含签名凭据（请自行准备钥匙串/描述文件并通过环境变量指定）；完整运行时资产已提交在 `runtime/` 目录；完整版 IPA 内嵌的第三方运行时组件受各自许可约束，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ## 许可
 

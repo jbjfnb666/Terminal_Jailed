@@ -53,7 +53,9 @@ Terminal_Jailed/
     assemble_sign.sh          Assemble Full app; sign nested binaries and main executable
     make_light.sh             Build Light app and package its IPA
     prune_light.py            Light-edition pruning logic
+    fetch_runtime.sh          Verify and extract bundled runtime assets (runtime/AShellRuntime.tar.gz.part*)
     pack_ipa.py               Generic .app → IPA packer (keeps symlinks/permissions)
+  runtime/                    Bundled AShellRuntime archive parts (<100 MiB each) + SHA256SUMS
   docs/ssh.png                SSH screen screenshot
   vendor/                     libssh headers/dylib and openssl.framework
   project.yml / Terminal_Jailed.xcodeproj
@@ -63,11 +65,18 @@ Terminal_Jailed/
 
 Requirements: iOS 18.0+ device (the app's minimum deployment target is iOS 18.0); macOS + Xcode 27 (iPhoneOS 27.0 SDK), `xcodegen`, Python 3, `zip`/`codesign`.
 
-The repository does not include the large third-party runtime directory `AShellRuntime/` (a-Shell 2.4.0 `Frameworks/` + `root/`, TeX Live, the converted JB commands, on-device toolchain runtime, etc.). Before building, prepare it at `$ASHELL_RUNTIME` (default `/Volumes/COW/model/AShellRuntime`) as expected by `scripts/assemble_sign.sh`, along with signing keychain, provisioning profile and entitlements. The scripts accept these environment overrides:
+The complete runtime directory `AShellRuntime/` (a-Shell 2.4.0 `Frameworks/` + `root/`, PkgSeed packages including TeX Live 2025/2026, the converted `/var/jb` commands, Swift runtime, embedded iPhoneOS SDK, etc.) is committed directly in this repository as split archive files under `runtime/` (`AShellRuntime.tar.gz.part01`, `part02`, … each `< 100 MiB`) together with `runtime/SHA256SUMS`. Verify and extract it into the repository root with:
+
+```bash
+./scripts/fetch_runtime.sh          # verify SHA-256 of all parts, extract ./AShellRuntime
+# or: ./scripts/fetch_runtime.sh --archive-dir /path/to/runtime
+```
+
+`AShellRuntime/` is ignored by git. Build scripts use `$ASHELL_RUNTIME` if set, otherwise `./AShellRuntime` if present, otherwise the legacy path `/Volumes/COW/model/AShellRuntime`. Signing keychain, provisioning profile and entitlements are not included; supply your own or override the variables below:
 
 | Variable | Purpose |
 |---|---|
-| `ASHELL_RUNTIME` | Runtime directory (`Frameworks/` and `root/`) |
+| `ASHELL_RUNTIME` | Runtime directory (`Frameworks/` and `root/`); defaults to `./AShellRuntime` when present |
 | `SIGN_KEYCHAIN` | Keychain-db holding the signing identity (default `/tmp/fast_sign.keychain-db`; restored automatically from `../certs/sign_work.keychain-db` if missing) |
 | `SIGN_IDENTITY` | Signing identity SHA-1 or name |
 | `PROVISIONING_PROFILE` | `.mobileprovision` profile |
@@ -76,6 +85,9 @@ The repository does not include the large third-party runtime directory `AShellR
 | `SKIP_IPA=1` | Build the Light app only, without packaging an IPA |
 
 ```bash
+# 0. Fetch the runtime assets into ./AShellRuntime (one-time; parts verified by SHA-256)
+./scripts/fetch_runtime.sh
+
 # 1. Generate the project and build (or use the bundled Terminal_Jailed.xcodeproj)
 xcodegen generate
 xcodebuild -project Terminal_Jailed.xcodeproj -scheme Terminal_Jailed \
@@ -123,7 +135,7 @@ The Full IPA is 3,497,212,953 bytes (~3.50 GB) and is split into two parts becau
 
 - The non-jailbroken sandbox forbids `fork`/`ptrace`/executing external Mach-O binaries: commands relying on them (daemon-style jailbreak commands, lldb/debugserver attaching to other processes, etc.) exit with explicit errors.
 - Interactive full-screen programs are limited in the built-in line-oriented terminal/SSH; `pandoc` and `dot` WASM builds hit exception-handling opcodes unsupported by the current a-Shell 2.4.0 WASM runtime (removed from the Light edition).
-- `AShellRuntime` and signing credentials are not included in this repository; third-party runtime components embedded in the Full IPA are governed by their respective licenses—see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- Signing credentials are not included in this repository (supply your own keychain/provisioning profile via environment variables). The complete runtime assets are committed under `runtime/`; third-party runtime components embedded in the Full IPA are governed by their respective licenses—see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## License
 

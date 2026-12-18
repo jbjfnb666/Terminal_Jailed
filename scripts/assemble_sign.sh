@@ -2,13 +2,20 @@
 setopt null_glob
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-RT="${ASHELL_RUNTIME:-/Volumes/COW/model/AShellRuntime}"
+RT="${ASHELL_RUNTIME:-}"
+if [[ -z "$RT" ]]; then
+  if [[ -d "$ROOT/AShellRuntime/Frameworks" && -d "$ROOT/AShellRuntime/root" ]]; then
+    RT="$ROOT/AShellRuntime"
+  else
+    RT="/Volumes/COW/model/AShellRuntime"
+  fi
+fi
 XAPP="$ROOT/build/Build/Products/Release-iphoneos/Terminal_Jailed.app"
 FINAL="$ROOT/build/Assembled/Terminal_Jailed.app"
-KC=/tmp/fast_sign.keychain-db
-IDENTITY=901673C6DE0228DD14E6EEF3380021A1F9A2A3F5
-PROFILE=/Volumes/COW/model/certs/BY2YMU/BY2YMU.mobileprovision
-ENT=/tmp/profile_ent.plist
+KC="${SIGN_KEYCHAIN:-/tmp/fast_sign.keychain-db}"
+IDENTITY="${SIGN_IDENTITY:-901673C6DE0228DD14E6EEF3380021A1F9A2A3F5}"
+PROFILE="${PROVISIONING_PROFILE:-/Volumes/COW/model/certs/BY2YMU/BY2YMU.mobileprovision}"
+ENT="${SIGN_ENTITLEMENTS:-/tmp/profile_ent.plist}"
 BUNDLE_ID=com.jbjf.terminal_jailed
 
 # /tmp 可能被系统清理：自动恢复快速签名钥匙串与描述文件 entitlements
